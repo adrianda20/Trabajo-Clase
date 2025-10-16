@@ -1,0 +1,207 @@
+GET
+http://localhost:3000/api/mascotas
+RESULTADOS
+[
+  {
+    "_id": "68de8c30361c77aee790f637",
+    "nombre": "Luna",
+    "especie": "gato",
+    "raza": "Siames",
+    "fecha_nacimiento": "2021-04-15",
+    "intereses": [
+      "dormir al sol",
+      "cazar insectos"
+    ],
+    "dueño": "María López",
+    "vacunas": [
+      {
+        "_id": "68de8faf4a7ac093639d2a49",
+        "nombre": "Rabia",
+        "fecha": "2022-06-10"
+      },
+      {
+        "_id": "68de8faf4a7ac093639d2a4a",
+        "nombre": "Triple Felina",
+        "fecha": "2023-03-20"
+      }
+    ]
+  },
+  {
+    "_id": "68de8c62361c77aee790f639",
+    "nombre": "Kiwi",
+    "especie": "ave",
+    "raza": "Periquito Australiano",
+    "fecha_nacimiento": "2022-03-12",
+    "intereses": [
+      "cantar",
+      "volar en la casa",
+      "picar semillas"
+    ],
+    "dueño": "Ana Gómez",
+    "vacunas": [
+      {
+        "_id": "68de8faf4a7ac093639d2a4b",
+        "nombre": "Viruela Aviar",
+        "fecha": "2022-07-01"
+      }
+    ]
+  },
+  {
+    "_id": "68de8cd9361c77aee790f63b",
+    "nombre": "Rocky",
+    "especie": "perro",
+    "raza": "Pastor Alemán",
+    "fecha_nacimiento": "2019-11-22",
+    "intereses": [
+      "cuidar la casa",
+      "jugar con palos",
+      "entrenar obediencia"
+    ],
+    "dueño": "Luis Fernández",
+    "vacunas": [
+      {
+        "_id": "68de8faf4a7ac093639d2a4c",
+        "nombre": "Rabia",
+        "fecha": "2020-12-05"
+      },
+      {
+        "_id": "68de8faf4a7ac093639d2a4d",
+        "nombre": "Moquillo",
+        "fecha": "2021-01-15"
+      }
+    ]
+  }
+]
+
+LISTAR UNO 
+GET
+http://localhost:3000/api/mascotas/68de8c62361c77aee790f639
+RESULTADO
+{
+  "_id": "68de8c62361c77aee790f639",
+  "nombre": "Kiwi",
+  "especie": "ave",
+  "raza": "Periquito Australiano",
+  "fecha_nacimiento": "2022-03-12",
+  "intereses": [
+    "cantar",
+    "volar en la casa",
+    "picar semillas"
+  ],
+  "dueño": "Ana Gómez",
+  "vacunas": [
+    {
+      "_id": "68de916fbbbbc5f0fa900a17",
+      "nombre": "Viruela Aviar",
+      "fecha": "2022-07-01"
+    }
+  ]
+}
+ELIMINAR
+DELETE
+http://localhost:3000/api/mascotas/68de8c62361c77aee790f639
+RESULTADO
+{
+  "message": "Eliminada correctamente"
+}
+
+ACTUALIZAR
+PUT
+COGIGO (BODY)
+{
+  "nombre": "Rocky_Actualizado",
+  "especie": "perro",
+  "raza": "Pastor Alemán",
+  "fecha_nacimiento": "2019-11-22",
+  "intereses": ["cuidar la casa", "jugar con palos", "correr en el parque"],
+  "dueño": "Diego Prado",
+  "vacunas": [
+    { "nombre": "Rabia", "fecha": "2020-12-05" },
+    { "nombre": "Moquillo", "fecha": "2021-01-15" },
+    { "nombre": "Parvovirus", "fecha": "2022-03-10" }
+  ]
+}
+RESULTADO 
+{
+  "_id": "68de8cd9361c77aee790f63b",
+  "nombre": "Rocky_Actualizado",
+  "especie": "perro",
+  "raza": "Pastor Alemán",
+  "fecha_nacimiento": "2019-11-22",
+  "intereses": [
+    "cuidar la casa",
+    "jugar con palos",
+    "correr en el parque"
+  ],
+  "dueño": "Diego Prado",
+  "vacunas": [
+    {
+      "nombre": "Rabia",
+      "fecha": "2020-12-05",
+      "_id": "68de9345bbbbc5f0fa900a1a"
+    },
+    {
+      "nombre": "Moquillo",
+      "fecha": "2021-01-15",
+      "_id": "68de9345bbbbc5f0fa900a1b"
+    },
+    {
+      "nombre": "Parvovirus",
+      "fecha": "2022-03-10",
+      "_id": "68de9345bbbbc5f0fa900a1c"
+    }
+  ]
+}
+
+CREAR NUEVA MASCOTA
+POST
+http://localhost:3000/api/mascotas
+CODIGO (BODY)
+{
+  "nombre": "Toby",
+  "especie": "perro",
+  "raza": "Beagle",
+  "fecha_nacimiento": "2022-02-18",
+  "intereses": ["correr en el jardín", "oler todo", "jugar con niños"],
+  "dueño": "Carolina Herrera",
+  "vacunas": [
+    { "nombre": "Rabia", "fecha": "2023-03-05" },
+    { "nombre": "Moquillo", "fecha": "2023-04-12" }
+  ]
+}
+
+OTRO NUEVO (BODY)
+{
+  "nombre": "Manchitas",
+  "especie": "tortuga",
+  "raza": "Tortuga Mora",
+  "fecha_nacimiento": "2020-07-01",
+  "intereses": ["tomar sol", "comer lechuga", "esconderse en su caparazón"],
+  "dueño": "Pedro Gómez",
+  "vacunas": [
+    { "nombre": "Control Veterinario General", "fecha": "2021-08-10" }
+  ]
+}
+
+RESULTADO
+{
+  "nombre": "Manchitas",
+  "especie": "tortuga",
+  "raza": "Tortuga Mora",
+  "fecha_nacimiento": "2020-07-01",
+  "intereses": [
+    "tomar sol",
+    "comer lechuga",
+    "esconderse en su caparazón"
+  ],
+  "dueño": "Pedro Gómez",
+  "vacunas": [
+    {
+      "nombre": "Control Veterinario General",
+      "fecha": "2021-08-10",
+      "_id": "68de9473bbbbc5f0fa900a26"
+    }
+  ],
+  "_id": "68de9473bbbbc5f0fa900a25",
+  "__v": 0
+}

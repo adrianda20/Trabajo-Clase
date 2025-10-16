@@ -1,0 +1,14 @@
+[
+  {
+    "nombre": "Killyan Mbappe",
+    "edad": 24,
+    "posicion": "Delantero",
+    "equipo": "Real Madrid"
+  },
+  {
+    "nombre": "Jude Bellingham",
+    "edad": 22,
+    "posicion": "Mediocampista",
+    "equipo": "Real Madrid"
+  }
+]
